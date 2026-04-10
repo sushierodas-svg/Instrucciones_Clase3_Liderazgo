@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instrucciones de Evaluación — Clase 3 | El poder de una decisión</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --azul:#0F2747;--dorado:#C9A34E;--dorado2:#e0c06a;
+  --marfil:#F7F2E8;--gris:#4B5563;--gris2:#6B7280;
+  --fondo:#f5f1eb;--card:#ffffff;
+  --verde:#2D6A4F;--naranja:#C97D2E;--rojo:#C0392B;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:"Montserrat",sans-serif;background:var(--fondo);color:var(--gris);min-height:100vh;font-size:16px;line-height:1.75;}
+
+/* ══ HERO ══ */
+.hero{
+  background:linear-gradient(135deg,#0a1c36 0%,#0F2747 40%,#1a3a5c 100%);
+  text-align:center;padding:44px 24px 36px;position:relative;overflow:hidden;
+}
+.hero::before{content:"";position:absolute;top:-80px;right:-60px;width:300px;height:300px;border-radius:50%;background:rgba(201,163,78,.07);}
+.hero::after{content:"";position:absolute;bottom:-100px;left:-50px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.03);}
+.hero-pill{
+  display:inline-block;background:rgba(201,163,78,.2);border:1px solid rgba(201,163,78,.45);
+  color:var(--dorado);font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;
+  padding:6px 20px;border-radius:100px;margin-bottom:18px;position:relative;z-index:1;
+}
+.hero-title{
+  font-family:"Cormorant Garamond",serif;font-size:clamp(30px,5.5vw,44px);font-weight:700;
+  color:var(--marfil);line-height:1.2;margin-bottom:10px;position:relative;z-index:1;
+}
+.hero-title .emoji{margin-right:8px;}
+.hero-sub{font-size:15px;color:rgba(247,242,232,.65);position:relative;z-index:1;margin-bottom:16px;}
+.hero-dots{display:flex;gap:6px;justify-content:center;position:relative;z-index:1;}
+.hero-dot{width:28px;height:4px;border-radius:2px;background:var(--dorado);}
+.hero-dot.sm{width:8px;background:rgba(201,163,78,.35);}
+
+.main{max-width:760px;margin:0 auto;padding:32px 20px 50px;}
+
+/* ══ PARTE BADGE ══ */
+.parte-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--dorado);color:var(--azul);
+  font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  padding:5px 14px;border-radius:6px;margin-bottom:12px;
+}
+.parte-badge .star{font-size:14px;}
+
+/* ══ PARTE TITLE ══ */
+.parte-title{
+  font-family:"Cormorant Garamond",serif;font-size:clamp(22px,4vw,30px);font-weight:700;
+  color:var(--azul);line-height:1.25;margin-bottom:20px;
+}
+.parte-title span{color:var(--gris2);font-weight:400;}
+
+/* ══ INSTRUCCIÓN FILA ══ */
+.inst-row{
+  display:flex;align-items:center;gap:16px;
+  background:var(--card);border-radius:10px;
+  border:1px solid rgba(201,163,78,.15);
+  padding:16px 20px;margin-bottom:10px;
+  transition:transform .15s,box-shadow .15s;
+}
+.inst-row:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(15,39,71,.06);}
+.inst-num{
+  width:36px;height:36px;min-width:36px;border-radius:50%;
+  background:var(--azul);color:var(--dorado);
+  display:flex;align-items:center;justify-content:center;
+  font-family:"Cormorant Garamond",serif;font-size:18px;font-weight:700;
+}
+.inst-text{font-size:15px;color:var(--gris);line-height:1.6;flex:1;}
+.inst-text strong{color:var(--azul);font-weight:600;}
+
+/* ══ TIEMPO BADGE ══ */
+.tiempo{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(201,163,78,.1);border:1px solid rgba(201,163,78,.3);
+  color:var(--dorado);font-size:13px;font-weight:600;
+  padding:7px 16px;border-radius:100px;margin:14px 0 8px;
+}
+.tiempo .ico{font-size:15px;}
+
+/* ══ SEPARADOR ══ */
+.sep{height:1px;background:linear-gradient(90deg,transparent,rgba(201,163,78,.25),transparent);margin:32px 0;}
+
+/* ══ CASO INSTRUCCIÓN ══ */
+.caso-inst{
+  display:flex;align-items:flex-start;gap:14px;
+  background:var(--card);border-radius:10px;border:1px solid rgba(201,163,78,.15);
+  padding:18px 22px;margin-bottom:20px;
+}
+.caso-inst .ico{font-size:20px;min-width:28px;text-align:center;margin-top:2px;}
+.caso-inst .txt{font-size:15px;color:var(--gris);line-height:1.65;}
+.caso-inst .txt strong{color:var(--azul);font-weight:700;}
+
+/* ══ ELEMENTOS GRID ══ */
+.elem-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;}
+.elem-card{
+  background:var(--card);border-radius:10px;border:1px solid rgba(201,163,78,.18);
+  padding:18px 20px;
+}
+.elem-lbl{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dorado);font-weight:700;margin-bottom:6px;}
+.elem-name{font-size:15px;font-weight:700;color:var(--azul);margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+.elem-name .ico{font-size:16px;}
+.elem-desc{font-size:13px;color:var(--gris);line-height:1.6;}
+.elem-desc strong{color:var(--azul);font-weight:600;}
+
+/* ══ CRITERIOS ══ */
+.crit-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--azul);color:var(--dorado);
+  font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  padding:5px 14px;border-radius:6px;margin-bottom:12px;
+}
+.crit-badge .star{font-size:14px;}
+.crit-title{
+  font-family:"Cormorant Garamond",serif;font-size:clamp(20px,3.5vw,26px);font-weight:700;
+  color:var(--azul);margin-bottom:20px;
+}
+
+.crit-table{
+  background:var(--card);border-radius:12px;border:1px solid rgba(201,163,78,.2);
+  overflow:hidden;margin-bottom:20px;
+}
+.crit-header{
+  display:flex;gap:16px;padding:14px 20px;
+  background:var(--azul);color:var(--marfil);
+  font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+}
+.crit-header .col-pts{width:60px;min-width:60px;text-align:center;}
+.crit-header .col-desc{flex:1;}
+.crit-row{
+  display:flex;align-items:center;gap:16px;
+  padding:14px 20px;border-bottom:1px solid rgba(201,163,78,.1);
+}
+.crit-row:last-child{border-bottom:none;}
+.crit-circ{
+  width:40px;height:40px;min-width:40px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-family:"Cormorant Garamond",serif;font-size:19px;font-weight:700;
+}
+.crit-desc{flex:1;font-size:14px;color:var(--gris);line-height:1.6;}
+.crit-desc strong{color:var(--azul);font-weight:600;}
+
+/* ══ RECOMENDACIÓN FINAL ══ */
+.reco{
+  background:var(--card);border-radius:14px;border:1px solid rgba(201,163,78,.25);
+  padding:28px 30px;margin-top:32px;position:relative;overflow:hidden;text-align:center;
+}
+.reco::after{content:"✨";position:absolute;top:16px;right:20px;font-size:28px;opacity:.25;}
+.reco-badge{
+  display:inline-block;background:var(--dorado);color:var(--azul);
+  font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  padding:5px 14px;border-radius:6px;margin-bottom:14px;
+}
+.reco-cita{
+  font-family:"Cormorant Garamond",serif;font-size:clamp(18px,3.5vw,24px);
+  font-style:italic;font-weight:700;color:var(--azul);line-height:1.4;margin-bottom:14px;
+}
+.reco-texto{font-size:14px;color:var(--gris);line-height:1.7;}
+.reco-texto strong{color:var(--azul);}
+
+/* ══ FOOTER ══ */
+.footer{text-align:center;padding:24px 20px;margin-top:20px;}
+.footer-text{font-size:12px;letter-spacing:1.5px;color:var(--gris2);}
+
+@media(max-width:600px){
+  .hero{padding:32px 18px 28px;}
+  .main{padding:24px 14px 40px;}
+  .elem-grid{grid-template-columns:1fr;}
+  .inst-row{padding:14px 16px;gap:12px;}
+  .crit-row{padding:12px 16px;gap:12px;}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-pill">Liderazgo · Evaluación</div>
+  <h1 class="hero-title"><span class="emoji">📋</span>Instrucciones de Evaluación</h1>
+  <p class="hero-sub">Lee cuidadosamente cada sección antes de responder</p>
+  <div class="hero-dots">
+    <div class="hero-dot"></div>
+    <div class="hero-dot sm"></div>
+    <div class="hero-dot sm"></div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- ═════════════════════════ PARTE 1 ═════════════════════════ -->
+  <div class="parte-badge"><span class="star">⭐</span> Parte 1</div>
+  <div class="parte-title">Selección múltiple <span>— 1 punto por pregunta</span></div>
+
+  <div class="inst-row">
+    <div class="inst-num">1</div>
+    <div class="inst-text">Lee cada pregunta con atención antes de responder.</div>
+  </div>
+  <div class="inst-row">
+    <div class="inst-num">2</div>
+    <div class="inst-text">Marca <strong>una sola opción</strong> (A, B, C o D) por pregunta.</div>
+  </div>
+  <div class="inst-row">
+    <div class="inst-num">3</div>
+    <div class="inst-text">Solo <strong>una respuesta es correcta</strong> por pregunta.</div>
+  </div>
+  <div class="inst-row">
+    <div class="inst-num">4</div>
+    <div class="inst-text">Cada pregunta vale <strong>1 punto</strong>.</div>
+  </div>
+  <div class="inst-row">
+    <div class="inst-num">5</div>
+    <div class="inst-text">No se permiten respuestas múltiples ni tachones.</div>
+  </div>
+
+  <div class="tiempo"><span class="ico">⏱️</span> Tiempo sugerido: 10–15 minutos</div>
+
+  <div class="sep"></div>
+
+  <!-- ═════════════════════════ PARTE 2 ═════════════════════════ -->
+  <div class="parte-badge"><span class="star">⭐</span> Parte 2</div>
+  <div class="parte-title">Caso práctico abierto <span>— 0 a 5 puntos</span></div>
+
+  <div class="caso-inst">
+    <div class="ico">💬</div>
+    <div class="txt">Lee la situación planteada y responde en <strong>4 a 6 líneas</strong>. Tu respuesta debe incluir los siguientes cuatro elementos:</div>
+  </div>
+
+  <div class="elem-grid">
+    <div class="elem-card">
+      <div class="elem-lbl">Elemento 1</div>
+      <div class="elem-name"><span class="ico">🔍</span> Hecho claro</div>
+      <div class="elem-desc">Describe lo que ocurrió <strong>sin juicio ni ataque</strong>. Sin sarcasmo ni acusaciones.</div>
+    </div>
+    <div class="elem-card">
+      <div class="elem-lbl">Elemento 2</div>
+      <div class="elem-name"><span class="ico">🎯</span> Interés legítimo</div>
+      <div class="elem-desc">Explica <strong>qué necesitas</strong> o por qué el asunto importa para ti o el grupo.</div>
+    </div>
+    <div class="elem-card">
+      <div class="elem-lbl">Elemento 3</div>
+      <div class="elem-name"><span class="ico">🚀</span> Paso concreto</div>
+      <div class="elem-desc">Propón una <strong>acción específica con plazo definido</strong>: qué harán y para cuándo.</div>
+    </div>
+    <div class="elem-card">
+      <div class="elem-lbl">Elemento 4</div>
+      <div class="elem-name"><span class="ico">🤝</span> Tono firme y respetuoso</div>
+      <div class="elem-desc">No agresivo, no pasivo, <strong>no sarcástico</strong>. Tono que construye.</div>
+    </div>
+  </div>
+
+  <div class="tiempo"><span class="ico">⏱️</span> Tiempo sugerido: 10 minutos</div>
+
+  <div class="sep"></div>
+
+  <!-- ═════════════════════════ CRITERIOS ═════════════════════════ -->
+  <div class="crit-badge"><span class="star">⭐</span> Criterios</div>
+  <div class="crit-title">Evaluación del caso práctico (0–5 puntos)</div>
+
+  <div class="crit-table">
+    <div class="crit-header">
+      <div class="col-pts">Pts.</div>
+      <div class="col-desc">Descripción del nivel</div>
+    </div>
+    <div class="crit-row">
+      <div class="crit-circ" style="background:#0F2747;">5</div>
+      <div class="crit-desc">Hechos claros sin juicio, interés bien expresado, propuesta concreta (<strong>qué y cuándo</strong>), tono firme y respetuoso.</div>
+    </div>
+    <div class="crit-row">
+      <div class="crit-circ" style="background:#2D6A4F;">4</div>
+      <div class="crit-desc">Bien logrado. Falta precisión en el paso concreto o en la expresión del interés.</div>
+    </div>
+    <div class="crit-row">
+      <div class="crit-circ" style="background:#C9A34E;">3</div>
+      <div class="crit-desc">Buena intención, pero respuesta general y poco concreta.</div>
+    </div>
+    <div class="crit-row">
+      <div class="crit-circ" style="background:#C97D2E;">2</div>
+      <div class="crit-desc">Se nota juicio o sarcasmo, o no hay un paso claro de acción.</div>
+    </div>
+    <div class="crit-row">
+      <div class="crit-circ" style="background:#C0392B;">1</div>
+      <div class="crit-desc">Respuesta agresiva o pasiva. No demuestra liderazgo.</div>
+    </div>
+    <div class="crit-row">
+      <div class="crit-circ" style="background:#4B5563;">0</div>
+      <div class="crit-desc">No responde.</div>
+    </div>
+  </div>
+
+  <!-- ═════════════════════════ RECOMENDACIÓN FINAL ═════════════════════════ -->
+  <div class="reco">
+    <div class="reco-badge">✅ Recomendación Final</div>
+    <div class="reco-cita">"Antes de entregar, pregúntate:<br>¿Esta respuesta construye o destruye?"</div>
+    <div class="reco-texto">El liderazgo no se demuestra con dominio o ego, sino con <strong>responsabilidad y construcción</strong>.</div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="footer-text">Liderazgo · Evaluación · Material educativo interactivo</div>
+</div>
+
+</body>
+</html>
